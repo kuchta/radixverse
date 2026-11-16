@@ -37,14 +37,20 @@ function App() {
 		const keyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') setError(undefined) }
 		document.addEventListener('keydown', keyDown)
 
+		const printIt = () => console.log('Service worker installed!')
+		let serwist: Awaited<ReturnType<typeof getSerwist>>
 		if ('serviceWorker' in navigator) {
-			getSerwist().then(serwist => {
-				serwist?.addEventListener('installed', () => { console.log('Service worker installed!') })
+			(async () => {
+				serwist = await getSerwist()
+				serwist?.addEventListener('installed', printIt)
 				void serwist?.register()
-			}).catch((error: unknown) => { console.error('Failed to register service worker:', error) })
+			})().catch((error: unknown) => { console.error('Failed to register service worker:', error) })
 		}
 
-		return () => { document.removeEventListener('keydown', keyDown) }
+		return () => {
+			document.removeEventListener('keydown', keyDown)
+			serwist?.removeEventListener('installed', printIt)
+		}
 	}, [])
 
 	return (

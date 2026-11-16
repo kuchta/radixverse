@@ -339,9 +339,11 @@ export function num2str(num: bigint, radix: Radix, maxLength = 28): string {
 
 export function str2num(str: string, radix: Radix): bigint {
 	const zeroChar = radix.reversedValues.get(0n)
-	if (zeroChar == undefined) throw new Error(`Radix does not have a zero character defined.`)
+	if (zeroChar == undefined) throw new Error('Radix does not have a zero character defined')
 	if (str === zeroChar) return 0n
-	if (radix.system === 'bijective' && str.includes(zeroChar)) throw new Error(`Bijective radix cannot contain zero character. ${allowedCharaters(radix)}`)
+	if ((radix.system === 'bijective' || radix.system === 'sum') && str.includes(zeroChar)) {
+		throw new Error(`${capitalize(radix.system)} number cannot contain zero digit. ${allowedCharaters(radix)}`)
+	}
 
 	const neg = str.startsWith('-')
 	const s = neg ? str.slice(1) : str
@@ -363,7 +365,14 @@ function invalidNumberOfCharacters(name: string, requiredLength: number, provide
 	return new Error(`radix ${name} needs${atLeast ? ' at least' : ''} ${requiredLength} characarters, ${providedLength} provided`)
 }
 
+export function getRadixChars(radix: Radix): string {
+	return radix.system === 'sum' || radix.system === 'bijective' ? radix.chars.slice(1) : radix.chars
+}
+
 export function allowedCharaters(radix: Radix): string {
-	const chars = radix.system === 'bijective' ? radix.chars.slice(1) : radix.chars
-	return `Allowed characters are "${radix.system === 'balanced' ? chars : `-${radix.chars}`}".`
+	return `Allowed characters are "${radix.system === 'balanced' ? getRadixChars(radix) : `-${radix.chars}`}"`
+}
+
+export function capitalize(string: string) {
+	return string.charAt(0).toUpperCase() + string.slice(1)
 }

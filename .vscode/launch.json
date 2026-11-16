@@ -8,7 +8,7 @@
 			"name": "Debug",
 			"request": "launch",
 			"type": "chrome",
-			"preLaunchTask": "start",
+			// "preLaunchTask": "start",
 			"runtimeExecutable": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
 			// "postDebugTask": "stop",
 			"url": "http://localhost:10000",

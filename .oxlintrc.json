@@ -1,6 +1,6 @@
 {
 	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-	"ignorePatterns": [ "eslint.config.ts", "deno-deploy-serve.ts" ],
+	"ignorePatterns": [ "eslint.config.ts", "deno-serve.ts" ],
 	"env": { "builtin": true },
 	"options": {
 		"typeAware": true,
@@ -74,7 +74,9 @@
 			"typescript/explicit-function-return-type": "off",
 			"typescript/explicit-module-boundary-types": "off",
 			"typescript/no-confusing-void-expression": "off",
+			"typescript/no-generated-empty-object-type": "off",
 			"typescript/no-non-null-assertion": "off",
+			"typescript/no-unsafe-enum-assignment": "off",
 			"typescript/no-unsafe-type-assertion": "warn",
 			"typescript/prefer-readonly-parameter-types": "off",
 			"typescript/promise-function-async": "off",

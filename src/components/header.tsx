@@ -2,7 +2,7 @@ import { type ReactEventHandler, type ChangeEventHandler, type KeyboardEventHand
 import { getErrorMessage } from 'react-error-boundary'
 import themeObject from 'daisyui/theme/object.js'
 
-import { type Radix, createRadixes, createRadix, defaultChars } from '#/radixes.ts'
+import { type Radix, createRadixes, createRadix, defaultChars, capitalize } from '#/radixes.ts'
 import type { UpdateRadixes } from '#/app.tsx'
 import { AppContext, getCharsLS, LS_CHARS, serializeRadixes, unserializeRadixes } from '#/common.ts'
 
@@ -226,57 +226,63 @@ export default function Header({ radixes, updateRadixes }: {
 	)
 }
 
-const RadixesSelect = ({ who, toggleRadixes }: { who: 'all' | 'odd' | 'even', toggleRadixes: ToggleRadixes }) =>
-	<span className="join">
-		<button
-			className="btn btn-xs btn-outline btn-success join-item"
-			type="button"
-			onClick={() => { toggleRadixes(who, true) }}
-		>
-			Add
-		</button>
-		<button className="btn btn-xs btn-outline btn-neutral join-item pointer-events-none cursor-default" type="button">{ capitalize(who) }</button>
-		<button
-			className="btn btn-xs btn-outline btn-error join-item"
-			type="button"
-			onClick={() => { toggleRadixes(who, false) }}
-		>
-			Remove
-		</button>
-	</span>
+function RadixesSelect({ who, toggleRadixes }: { who: 'all' | 'odd' | 'even', toggleRadixes: ToggleRadixes }) {
+	return (
+		<span className="join">
+			<button
+				className="btn btn-xs btn-outline btn-success join-item"
+				type="button"
+				onClick={() => { toggleRadixes(who, true) }}
+			>
+				Add
+			</button>
+			<button className="btn btn-xs btn-outline btn-neutral join-item pointer-events-none cursor-default" type="button">{ capitalize(who) }</button>
+			<button
+				className="btn btn-xs btn-outline btn-error join-item"
+				type="button"
+				onClick={() => { toggleRadixes(who, false) }}
+			>
+				Remove
+			</button>
+		</span>
+	)
+}
 
-const RadixSelect = ({ who, radixes, toggleRadixes }: { who: Radix['system'], radixes: Radix[], toggleRadixes: ToggleRadixes }) =>
-	<div className="flex flex-col items-center min-[690px]:max-w-1/2 xl:max-w-1/4">
-		<div className="card card-border p-1 m-1">
-			<div className="flex justify-between items-center gap-2">
-				<button
-					className="btn btn-xs btn-outline btn-success m-1"
-					type="button"
-					onClick={() => { toggleRadixes(who, true) }}
-				>
-					Add
-				</button>
-				<div className="card-title">{ capitalize(who) }</div>
-				<button
-					className="btn btn-xs btn-outline btn-error m-1"
-					type="button"
-					onClick={() => { toggleRadixes(who, false) }}
-				>
-					Remove
-				</button>
-			</div>
-			<div className="card-actions justify-center">{ radixes.filter(r => r.system === who).map(radix =>
-				<button
-					className={`btn btn-xs ${radix.enabled ? 'btn-neutral' : ''} w-12 m-1 p-0`}
-					type="button"
-					key={radix.name}
-					onClick={() => { toggleRadixes(radix, !radix.enabled) }}
-				>
-					{ radix.name }
-				</button>) }
+function RadixSelect({ who, radixes, toggleRadixes }: { who: Radix['system'], radixes: Radix[], toggleRadixes: ToggleRadixes }) {
+	return (
+		<div className="flex flex-col items-center min-[690px]:max-w-1/2 xl:max-w-1/4">
+			<div className="card card-border p-1 m-1">
+				<div className="flex justify-between items-center gap-2">
+					<button
+						className="btn btn-xs btn-outline btn-success m-1"
+						type="button"
+						onClick={() => { toggleRadixes(who, true) }}
+					>
+						Add
+					</button>
+					<div className="card-title">{ capitalize(who) }</div>
+					<button
+						className="btn btn-xs btn-outline btn-error m-1"
+						type="button"
+						onClick={() => { toggleRadixes(who, false) }}
+					>
+						Remove
+					</button>
+				</div>
+				<div className="card-actions justify-center">{ radixes.filter(r => r.system === who).map(radix =>
+					<button
+						className={`btn btn-xs ${radix.enabled ? 'btn-neutral' : ''} w-12 m-1 p-0`}
+						type="button"
+						key={radix.name}
+						onClick={() => { toggleRadixes(radix, !radix.enabled) }}
+					>
+						{ radix.name }
+					</button>) }
+				</div>
 			</div>
 		</div>
-	</div>
+	)
+}
 
 const createToggleRadixes: (radixes: Radix[], updateRadixes: UpdateRadixes) => ToggleRadixes = (radixes, updateRadixes) => (radix, enabled) => {
 	const rs = [ ...radixes ]
@@ -317,10 +323,6 @@ function downloadContent(content: string, fileName = 'settings.json', mimeType =
 	link.remove()
 
 	URL.revokeObjectURL(url)
-}
-
-function capitalize(string: string) {
-	return string.charAt(0).toUpperCase() + string.slice(1)
 }
 
 function getThemeLS(): string | undefined {

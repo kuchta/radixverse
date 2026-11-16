@@ -25,7 +25,7 @@
     "lint:watch": "node --watch-path=./src ./node_modules/eslint/bin/eslint.js",
     "test": "node --test src/**/*.test.ts",
     "build": "vite build",
-    "pre-commit": "bun check && bun lint && bun test && bun build"
+    "pre-commit": "bun check && bun lint && bun test && bun run build"
   },
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.30.3",

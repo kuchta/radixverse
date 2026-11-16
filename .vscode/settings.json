@@ -1,9 +1,7 @@
 {
-	"deno.enable": false,
-	"deno.lint": true,
 	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"editor.formatOnSaveMode": "modificationsIfAvailable",
-	"js/ts.tsdk.path": "node_modules/ttypescript/lib",
+	"js/ts.tsdk.path": "node_modules/typescript/lib",
 	"js/ts.tsserver.experimental.enableProjectDiagnostics": true,
 	"oxc.enable": true,
 	"[svg]": {
